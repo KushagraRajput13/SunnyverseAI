@@ -1,0 +1,23 @@
+.map-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.map-page h1 {
+  margin: 0;
+}
+
+.LeafMap {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+.LeafMap.is-drawing,
+.LeafMap.is-drawing .leaflet-container { cursor: crosshair; }
+.leaflet-container { width: 100%; height: 100%; background: #e8eee7; }

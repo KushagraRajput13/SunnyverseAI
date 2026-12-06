@@ -1,0 +1,34 @@
+"""FastAPI application entry point."""
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from api.routes.area import router as area_router
+from config import settings
+
+app = FastAPI(title="Solar Potential & Panel Optimization API", version="1.0.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origins,
+    allow_origin_regex=settings.cors_origin_regex,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+app.include_router(area_router)
+
+
+@app.get("/", tags=["health"])
+def root() -> dict[str, str]:
+    """Return a basic service status response at the API root."""
+    return {"status": "ok", "service": "SolarView API"}
+
+
+@app.get("/health", tags=["health"])
+def health() -> dict[str, str]:
+    """Return a lightweight process health check."""
+    return {"status": "ok"}
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
